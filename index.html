@@ -6,10 +6,10 @@
 
   <title>DEUDORES - LA PÉRGOLA</title>
 
-  <!-- Configuración de la aplicación -->
+  <!-- Configuración PWA -->
   <link rel="manifest" href="/deudores-pergola/manifest.webmanifest">
 
-  <!-- Iconos -->
+  <!-- Iconos INTEGRASTOCK -->
   <link rel="icon" type="image/png" sizes="192x192"
     href="/deudores-pergola/icon-192.png">
 
@@ -19,12 +19,15 @@
   <link rel="apple-touch-icon"
     href="/deudores-pergola/icon-512.png">
 
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#123c2b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DEUDORES">
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -57,7 +60,10 @@
       background: #000000;
     }
 
-    h1 { font-size: 25px; margin: 8px 0; }
+    h1 {
+      font-size: 25px;
+      margin: 8px 0;
+    }
 
     h2 {
       font-size: 17px;
@@ -86,24 +92,49 @@
 </head>
 
 <body>
+
   <main class="contenedor">
 
-    <img class="logo"
+    <img
+      class="logo"
       src="/deudores-pergola/icon-512.png"
       alt="INTEGRASTOCK">
 
     <h1>DEUDORES</h1>
+
     <h2>LA PÉRGOLA</h2>
 
-    <a class="boton"
+    <a
+      class="boton"
       href="https://script.google.com/macros/s/AKfycbxEoksKIpzpO0ioMjw-HNTDaSLNVcCs89pZli9XkhaCnDkYWKU8G29nwyTxg_NjY8S62A/exec"
       target="_blank"
       rel="noopener">
       ABRIR SISTEMA
     </a>
 
-    <div class="pie">Sistema de control · INTEGRASTOCK</div>
+    <div class="pie">
+      Sistema de control · INTEGRASTOCK
+    </div>
 
   </main>
+
+  <!-- Registro del Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register(
+          "/deudores-pergola/sw.js",
+          { scope: "/deudores-pergola/" }
+        )
+        .then(reg => {
+          console.log("INTEGRASTOCK PWA registrada:", reg);
+        })
+        .catch(error => {
+          console.error("Error al registrar PWA:", error);
+        });
+      });
+    }
+  </script>
+
 </body>
 </html>
