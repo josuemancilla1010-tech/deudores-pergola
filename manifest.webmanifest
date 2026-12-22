@@ -1,0 +1,18 @@
+{
+  "id": "/deudores-pergola/",
+  "name": "DEUDORES - LA PÉRGOLA",
+  "short_name": "DEUDORES",
+  "description": "Control de cuentas por cobrar",
+  "start_url": "/deudores-pergola/",
+  "scope": "/deudores-pergola/",
+  "display": "standalone",
+  "background_color": "#142b27",
+  "theme_color": "#142b27",
+  "icons": [
+    {
+      "src": "https://drive.google.com/thumbnail?id=1osjZ8AEeRBP02pjKIrYiSSKstSNnS7Lo&sz=w512",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ]
+}
