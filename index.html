@@ -3,151 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="theme-color" content="#123c2b">
   <title>DEUDORES - LA PÉRGOLA</title>
-
-  <meta name="theme-color" content="#142b27">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="DEUDORES">
-
-  <link rel="apple-touch-icon"
-    href="https://drive.google.com/thumbnail?id=1osjZ8AEeRBP02pjKIrYiSSKstSNnS7Lo&sz=w512">
-
   <link rel="manifest" href="manifest.webmanifest">
-
   <style>
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: #142b27;
-      color: white;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
+      background: #123c2b;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
     }
-
-    .panel {
+    .contenedor {
       width: 100%;
       max-width: 390px;
-      background: white;
-      color: #202938;
-      border-radius: 20px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 12px 35px #0004;
+      padding: 32px 24px;
+      border-radius: 24px;
+      background: #194b37;
+      box-shadow: 0 12px 35px #0005;
     }
-
     .logo {
-      width: 150px;
-      height: 150px;
+      width: 125px;
+      height: 125px;
       object-fit: contain;
-      margin-bottom: 12px;
+      border-radius: 22px;
+      margin-bottom: 18px;
+      background: white;
     }
-
-    h1 {
-      font-size: 23px;
-      margin: 8px 0;
-    }
-
-    p {
-      color: #64748b;
-      line-height: 1.5;
-      font-size: 14px;
-    }
-
-    button, .open-link {
+    h1 { font-size: 25px; margin: 8px 0; }
+    h2 { font-size: 17px; font-weight: normal; margin: 8px 0 28px; }
+    .boton {
       display: block;
       width: 100%;
-      border: 0;
-      border-radius: 10px;
-      padding: 15px;
-      margin-top: 13px;
+      padding: 17px;
+      border-radius: 12px;
+      background: #e4bd65;
+      color: #173525;
+      text-decoration: none;
       font-size: 16px;
       font-weight: bold;
-      text-decoration: none;
-      cursor: pointer;
     }
-
-    .open-link {
-      background: #176b52;
-      color: white;
-    }
-
-    #installButton {
-      background: #e8f2ed;
-      color: #176b52;
-    }
-
-    .note {
-      font-size: 12px;
-      margin-top: 18px;
-    }
+    .pie { margin-top: 25px; font-size: 12px; opacity: .75; }
   </style>
 </head>
-
 <body>
-
-  <main class="panel">
-
-    <img
-      class="logo"
+  <main class="contenedor">
+    <img class="logo"
       src="https://drive.google.com/thumbnail?id=1osjZ8AEeRBP02pjKIrYiSSKstSNnS7Lo&sz=w512"
       alt="INTEGRASTOCK">
-
     <h1>DEUDORES</h1>
     <h2>LA PÉRGOLA</h2>
 
-    <p>
-      Sistema de control de cuentas por cobrar.
-      Accede con tu usuario y PIN.
-    </p>
-
-    <a class="open-link"
-      href="https://script.google.com/macros/s/AKfycbzP0WGzynC3bpRBWlxPms5pSA_g6mI_mSigSGVXVK9YVZEwO17_rDNdPNCq2oS2GBMa8Q/exec">
+    <a class="boton"
+      href="https://script.google.com/macros/s/AKfycbxEoksKIpzpO0ioMjw-HNTDaSLNVcCs89pZli9XkhaCnDkYWKU8G29nwyTxg_NjY8S62A/exec"
+      target="_blank"
+      rel="noopener">
       ABRIR SISTEMA
     </a>
 
-    <button id="installButton" hidden>
-      INSTALAR APLICACIÓN
-    </button>
-
-    <p class="note">
-      INTEGRASTOCK · DEUDORES LA PÉRGOLA
-    </p>
-
+    <div class="pie">Sistema de control · INTEGRASTOCK</div>
   </main>
-
-  <script>
-    let installPrompt = null;
-
-    window.addEventListener("beforeinstallprompt", event => {
-      event.preventDefault();
-      installPrompt = event;
-      document.getElementById("installButton").hidden = false;
-    });
-
-    document.getElementById("installButton")
-      .addEventListener("click", async () => {
-        if (!installPrompt) return;
-
-        installPrompt.prompt();
-        await installPrompt.userChoice;
-        installPrompt = null;
-
-        document.getElementById("installButton").hidden = true;
-      });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js")
-          .catch(error => console.log("Service worker:", error));
-      });
-    }
-  </script>
-
 </body>
 </html>
